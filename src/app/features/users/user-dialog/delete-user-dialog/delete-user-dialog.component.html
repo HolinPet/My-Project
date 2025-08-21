@@ -1,0 +1,15 @@
+<mat-card class="component-forms" appearance="outlined">
+  <h3 mat-dialog-title>
+    Вы действительно ходите удалить пользователя {{ this.data.user.name }}?
+  </h3>
+  <mat-card-title>
+    <div class="button-position">
+    <button mat-raised-button cdkFocusInitial [mat-dialog-close]="true">
+      Удалить
+    </button>
+    <button mat-raised-button mat-dialog-close>
+      Отмена
+    </button>
+  </div>
+  </mat-card-title>
+</mat-card>

@@ -1,60 +1,42 @@
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, AfterViewInit } from '@angular/core';
+import { MapService } from '../../services/yandex-map.service';
+import { Coordinates, MapMarker } from './map-marker.model';
 
 @Component({
   selector: 'app-yandex-map',
   standalone: true,
-  imports: [],
   templateUrl: './yandex-map.component.html',
-  styleUrl: './yandex-map.component.scss'
+  styleUrls: ['./yandex-map.component.scss'],
 })
-export class YandexMapComponent implements OnInit, OnDestroy {
-  @ViewChild('mapContainer', { static: true }) mapContainer!: ElementRef<HTMLDivElement>;
+export class YandexMapComponent implements OnInit, AfterViewInit {
+  @Input() coords?: Coordinates;
+  @Input() markers: MapMarker[] = [];
+  @Input() enableUserLocation = false;
 
-  private ymaps: any;
-  private map: any;
-  private placemarks: any[] = [];
+  mapId = 'yandex-map-' + Math.random().toString(36).substring(2, 9);
 
-  async ngOnInit() {
-    await this.loadYandexMaps();
+  constructor(private mapService: MapService) {}
 
-    this.ymaps = (window as any).ymaps;
-
-    this.map = new this.ymaps.Map(this.mapContainer.nativeElement, {
-      center: [55.76, 37.64], // Москва
-      zoom: 10
-    });
-
-    // Пример: поставить несколько меток
-    this.addPlacemark([55.76, 37.64], 'Центр Москвы');
-    this.addPlacemark([55.75, 37.61], 'Еще одна точка');
-  }
-
-  ngOnDestroy() {
-    if (this.map) {
-      this.map.destroy();
+  ngOnInit(): void {
+    if (!this.coords) {
+      this.coords = this.mapService.getDefaultCoordinates();
     }
   }
 
-  private addPlacemark(coords: number[], hintContent: string) {
-    const placemark = new this.ymaps.Placemark(coords, {
-      hintContent: hintContent
-    }, {
-      preset: 'islands#redDotIcon'
-    });
-    this.map.geoObjects.add(placemark);
-    this.placemarks.push(placemark);
-  }
-
-  private loadYandexMaps(): Promise<void> {
-    return new Promise((resolve) => {
-      if ((window as any).ymaps) {
-        resolve();
-      } else {
-        const script = document.createElement('script');
-        script.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU';
-        script.onload = () => resolve();
-        document.head.appendChild(script);
+  async ngAfterViewInit() {
+    // Если включено определение местоположения — пытаемся получить координаты
+    if (this.enableUserLocation) {
+      const userCoords = await this.mapService.getUserLocation();
+      if (userCoords) {
+        this.coords = userCoords;
+        this.markers = [
+          ...this.markers,
+          { coordinates: userCoords, title: 'Вы здесь' },
+        ];
       }
-    });
+    }
+
+    await this.mapService.initMap(this.mapId, this.coords!);
+    this.markers.forEach((marker) => this.mapService.addMarker(marker));
   }
 }

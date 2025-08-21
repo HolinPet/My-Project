@@ -1,0 +1,19 @@
+.component-forms {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  height: 100%;
+  background: lightblue;
+}
+
+.button-position {
+  width: 300px;
+  display: flex;
+  justify-content: space-around;
+}
+
+::ng-deep .mat-mdc-dialog-container .mat-mdc-dialog-surface {
+  border-radius: 15px;
+}

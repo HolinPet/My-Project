@@ -1,0 +1,54 @@
+<div class="component-forms">
+  <h1>Создать пользователя</h1>
+  <div class="form-item">
+    <form class="form-item-group" [formGroup]="form">
+      <mat-form-field class="form-input">
+        <mat-label>Введите имя пользователя</mat-label>
+        <input matInput formControlName="name" />
+        <mat-error>Некорректное значение</mat-error>
+      </mat-form-field>
+      <mat-form-field class="form-input">
+        <mat-label>Введите email</mat-label>
+        <input matInput formControlName="email" />
+        <mat-error>Некорректное значение</mat-error>
+      </mat-form-field>
+      <mat-form-field class="form-input">
+        <mat-label>Введите website</mat-label>
+        <input matInput formControlName="website" />
+        <mat-error>Некорректное значение</mat-error>
+      </mat-form-field>
+      <div formGroupName="company">
+        <mat-form-field class="form-input">
+          <mat-label>Введите company</mat-label>
+          <input matInput formControlName="name" />
+          <mat-error>Некорректное значение</mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field class="form-input">
+        <mat-label>Введите номер телефона</mat-label>
+        <input
+          type="tel"
+          placeholder="+7XXXXXXXXXX"
+          matInput
+          formControlName="phone"
+          appPhoneMask
+        />
+        <mat-error>Некорректное значение</mat-error>
+      </mat-form-field>
+
+      <div class="button-position">
+        <button
+          matIconSuffix
+          mat-raised-button
+          [disabled]="form.invalid"
+          type="submit"
+          (click)="submitForm()"
+        >
+          Создать
+        </button>
+        <button mat-raised-button mat-dialog-close>Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>

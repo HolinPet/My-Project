@@ -1,0 +1,40 @@
+.component-forms {
+  width: 300px;
+  margin: 0 auto;
+  padding: 50px;
+  background: lightblue;
+}
+
+.form-input {
+  width: 300px;
+}
+
+.form-item {
+  margin: 30px 30px 30px 0px;
+}
+
+.form-item-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-form {
+  align-items: center;
+  width: 130px;
+  margin-top: 20px;
+}
+
+.button-position {
+  margin-top: 20px;
+  width: 300px;
+  display: flex;
+  justify-content: space-around;
+}
+
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  border-radius: 15px;
+}
+
+::ng-deep .mat-mdc-dialog-container .mat-mdc-dialog-surface {
+  border-radius: 15px;
+}

@@ -47,9 +47,9 @@
             <div class="quantity-popular-product">
               <div>Количество</div>
               <div class="quantity-product">
-                <button class="count-regulator">-</button>
-                <div class="count-product">1</div>
-                <button class="count-regulator">+</button>
+                <button class="count-regulator" (click)="count('-')">-</button>
+                <div class="count-product">{{counter}}</div>
+                <button class="count-regulator" (click)="count('+')">+</button>
               </div>
             </div>
             <button class="product-basket">В корзину</button>

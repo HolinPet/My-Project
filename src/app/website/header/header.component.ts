@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
-import { BasketDirective } from '../../directives/basket.directive';
+import { BasketDirective } from '../../shared/directives/basket.directive';
 
 @Component({
   selector: 'app-header',
