@@ -1,12 +1,13 @@
-<app-user-add-button (createUser)="createUser($event)"></app-user-add-button>
 <div class="component-cards">
   <div class="component-cards-item">
+  <app-user-add-button (createUser)="createUser($event)"></app-user-add-button>
+  
     <div *ngFor="let user of usersService.users$ | async">
-        <app-user-card
+      <app-user-card
         [user]="user"
         (deleteUser)="deleteUser(user.id)"
         (editUser)="editUser($event)"
-        ></app-user-card>
+      ></app-user-card>
     </div>
   </div>
 </div>

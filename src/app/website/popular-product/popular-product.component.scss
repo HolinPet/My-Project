@@ -18,6 +18,15 @@
   border: none;
   cursor: pointer;
   padding: 0;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.1);
+    
+    img {
+      filter: brightness(1.2);
+    }
+  }
 }
 
 .arrow-button.left {
@@ -78,13 +87,15 @@
   box-sizing: border-box;
   box-shadow: 1px -1px 6px 0 rgba(0, 0, 0, 0.1);
   padding: 24px;
+  transition: all 0.3s ease;
+  border-radius: 20px;
+  
+  &:hover {
+    position: relative;
+    z-index: 1000;
+    transform: scale(1.05);
+  }
 }
-
-// @media (max-width: 900px) {
-//   .popular-card {
-//     grid-template-columns: repeat(2, 1fr);
-//   }
-// } 
 
 .discount-and-favorites {
   display: flex;
@@ -180,6 +191,15 @@
 .count-regulator {
   font-size: 16px;
   font-weight: 400;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.3);
+  }
+   img {
+      filter: brightness(1.7);
+    }
 }
 
 .count-product {
@@ -239,4 +259,20 @@
   font-size: 18px;
   font-weight: 600;
   padding: 0;
+}
+
+// Анимация карусели
+.popular-card-product {
+  transition: all 0.5s ease;
+}
+
+// Анимация для карточек при переходе
+.popular-card {
+  transition: all 0.3s ease, transform 0.5s ease;
+}
+
+// Эффект при нажатии на стрелки
+.arrow-button:active {
+  transform: scale(0.95);
+  transition: all 0.1s ease;
 }

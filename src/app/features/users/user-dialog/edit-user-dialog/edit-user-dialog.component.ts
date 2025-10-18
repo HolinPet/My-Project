@@ -47,15 +47,13 @@ export class EditUserDialogComponent {
       Validators.required,
       Validators.minLength(3),
     ]),
-    company: new FormGroup({
-      name: new FormControl(this.data.user.company.name, [
-        Validators.required,
-        Validators.minLength(2),
-      ]),
-    }),
+    company: new FormControl(this.data.user.company, [
+      Validators.required,
+      Validators.minLength(2),
+    ]),
     phone: new FormControl(this.data.user.phone, [
       Validators.required,
-      Validators.minLength(7),
+      Validators.minLength(12),
     ]),
   });
 

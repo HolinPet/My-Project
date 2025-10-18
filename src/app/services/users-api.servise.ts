@@ -9,7 +9,7 @@ export class UsersApiService {
 
   getUsers(): Observable<IUser[]> {
     return this.apiService.get<IUser[]>(
-      'https://jsonplaceholder.typicode.com/users'
+      'https://286f38c322da79f6.mokky.dev/users'
     );
   }
 }

@@ -1,0 +1,23 @@
+<div mat-card-avatar class="component-cards-item" shadow>
+  <div class="text-height">
+    <p>{{todo.id}}</p>
+    <p>{{todo.userId}}</p>
+    <p>{{todo.title}}</p>
+    <p>{{todo.completed}}</p>
+  </div>
+
+   <button mat-icon-button [matMenuTriggerFor]="menu" class="more-vert-position">
+    <mat-icon>more_vert</mat-icon>
+  </button>
+
+    <mat-menu #menu="matMenu">
+    <!-- <button mat-menu-item (click)="openEditDialog()">
+      <mat-icon>edit</mat-icon>
+      <span>Редактировать</span>
+    </button>
+    <button mat-menu-item (click)="openDeleteDialog()">
+      <mat-icon>delete</mat-icon>
+      <span>Удалить</span>
+    </button> -->
+  </mat-menu>
+</div>

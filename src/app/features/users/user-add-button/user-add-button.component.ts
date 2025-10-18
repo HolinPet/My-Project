@@ -23,8 +23,4 @@ export class UserAddButtonComponent {
       this.createUser.emit(result);
     });
   }
-
-  openMoreVertDialog() {
-    
-  }
 }

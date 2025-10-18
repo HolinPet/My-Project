@@ -52,10 +52,14 @@ export class CreateUserDialogComponent {
       Validators.required,
       Validators.minLength(3),
     ]),
-    company: new FormGroup({
-      name: new FormControl('', [Validators.required, Validators.minLength(2)]),
-    }),
-    phone: new FormControl('', [Validators.required, Validators.minLength(10)]),
+    company: new FormControl('', [
+      Validators.required,
+      Validators.minLength(2),
+    ]),
+    phone: new FormControl('+7', [
+      Validators.required,
+      Validators.minLength(12),
+    ]),
   });
 
   public submitForm(): void {

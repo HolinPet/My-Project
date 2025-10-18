@@ -1,0 +1,7 @@
+<div class="component-cards">
+  <div class="component-cards-item">
+    <div *ngFor="let todo of todosService.todos$ | async">
+      <app-todo-card [todo]="todo"></app-todo-card>
+    </div>
+  </div>
+</div>

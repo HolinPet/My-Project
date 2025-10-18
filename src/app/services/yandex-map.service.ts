@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Coordinates, MapMarker } from '../website/yandex-map/map-marker.model';
 
-declare const ymaps: any; // Можно поставить @types/yandex-maps для типизации
+declare const ymaps: any;
 
 @Injectable({ providedIn: 'root' })
 export class MapService {
@@ -44,30 +44,26 @@ export class MapService {
       }
     );
 
-    // 👇 При клике зумим и центруем карту
     placemark.events.add('click', () => {
       this.focusOnMarker(marker.coordinates);
     });
 
     this.mapInstance.geoObjects.add(placemark);
   }
-
-  /** Центрируем карту на координаты с увеличением */
   focusOnMarker(coords: Coordinates, zoomLevel = 15) {
     if (!this.mapInstance) return;
     this.mapInstance.setCenter([coords.lat, coords.lng], zoomLevel, {
-      duration: 300, // плавная анимация
+      duration: 300,
     });
   }
 
-  /** Получение координат пользователя */
   getUserLocation(): Promise<Coordinates | null> {
     return new Promise((resolve) => {
       if (!navigator.geolocation) {
         resolve(null);
         return;
       }
-
+      
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           resolve({

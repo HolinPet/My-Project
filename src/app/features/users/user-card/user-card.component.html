@@ -1,10 +1,10 @@
 <div mat-card-avatar class="component-cards-item" shadow>
   <div class="text-height">
-    <p red>{{ user.name | CustomUpperCase }}</p>
-    <p red>{{ user.email | CustomUpperCase }}</p>
-    <p red>{{ user.website | CustomUpperCase }}</p>
-    <p red>{{ user.company.name }}</p>
-    <p red>{{ user.phone | phone }}</p>
+    <p>{{ user.name | CustomUpperCase }}</p>
+    <p>{{ user.email | CustomUpperCase }}</p>
+    <p>{{ user.website | CustomUpperCase }}</p>
+    <p>{{ user.company }}</p>
+    <p>{{ user.phone | phone }}</p>
   </div>
 
   <button mat-icon-button [matMenuTriggerFor]="menu" class="more-vert-position">

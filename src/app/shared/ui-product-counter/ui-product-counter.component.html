@@ -1,1 +1,5 @@
-<p>ui-product-counter works!</p>
+<div class="quantity-product">
+  <button class="count-regulator" (click)="decrease()">-</button>
+  <div class="count-product">{{ count() }}</div>
+  <button class="count-regulator" (click)="increase()">+</button>
+</div>

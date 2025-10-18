@@ -44,7 +44,11 @@ export class UsersListComponent {
       .pipe(
         take(1),
         map((users) =>
-          users.find((existingUser) => existingUser.email.trim().toLowerCase() === user.email.trim().toLowerCase())
+          users.find(
+            (existingUser) =>
+              existingUser.email.trim().toLowerCase() ===
+              user.email.trim().toLowerCase()
+          )
         )
       )
       .subscribe((existingUser) => {
@@ -58,9 +62,7 @@ export class UsersListComponent {
             name: user.name,
             email: user.email,
             website: user.website,
-            company: {
-              name: user.company.name,
-            },
+            company: user.company,
             phone: user.phone,
           });
           this.snackBar.open('Новый пользователь создан', 'ok', {

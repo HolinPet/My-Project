@@ -15,13 +15,11 @@
       <input matInput formControlName="website" />
       <mat-error>Некорректное значение</mat-error>
     </mat-form-field>
-    <div formGroupName="company">
-      <mat-form-field class="form-input">
-        <mat-label>Введите company</mat-label>
-        <input matInput formControlName="name" />
-        <mat-error>Некорректное значение</mat-error>
-      </mat-form-field>
-    </div>
+    <mat-form-field class="form-input">
+      <mat-label>Введите company</mat-label>
+      <input matInput formControlName="company" />
+      <mat-error>Некорректное значение</mat-error>
+    </mat-form-field>
     <mat-form-field class="form-input">
       <mat-label>Введите номер телефона</mat-label>
       <input
@@ -37,12 +35,11 @@
         mat-raised-button
         [disabled]="form.invalid"
         (click)="submitForm()"
-        editTooltip="Редактировать данные пользователя">
-        Отредактировать 
+        editTooltip="Редактировать данные пользователя"
+      >
+        Отредактировать
       </button>
-      <button mat-raised-button mat-dialog-close>
-        Отмена
-      </button>
+      <button mat-raised-button mat-dialog-close>Отмена</button>
     </div>
   </form>
 </div>
